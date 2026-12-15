@@ -11,10 +11,13 @@
     "test": "vitest run --coverage"
   },
   "dependencies": {
-    "@hf/contracts": "workspace:*",
     "@hf/application": "workspace:*",
+    "@hf/contracts": "workspace:*",
     "@hf/db": "workspace:*",
-    "@hf/domain": "workspace:*"
+    "@hf/domain": "workspace:*",
+    "@hono/zod-openapi": "catalog:",
+    "hono": "catalog:",
+    "zod": "catalog:"
   },
   "devDependencies": {
     "@hf/config": "workspace:*",
