@@ -58,7 +58,11 @@ export function ThemeToggleButton({
         className,
       )}
     >
-      {theme === 'dark' ? <Sun aria-hidden="true" size={20} /> : <Moon aria-hidden="true" size={20} />}
+      {theme === 'dark' ? (
+        <Sun aria-hidden="true" size={20} />
+      ) : (
+        <Moon aria-hidden="true" size={20} />
+      )}
     </button>
   );
 }

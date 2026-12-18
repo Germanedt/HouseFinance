@@ -16,7 +16,9 @@ export type RootLayoutProps = {
   readonly children: ReactNode;
 };
 
-export default async function RootLayout({ children }: RootLayoutProps): Promise<React.JSX.Element> {
+export default async function RootLayout({
+  children,
+}: RootLayoutProps): Promise<React.JSX.Element> {
   // `getLocale`/`getMessages` leen la configuración de `i18n/request.ts` (F0-16): como solo hay
   // un idioma, siempre son "es" y `messages/es.json`. El proveedor los deja disponibles para los
   // Client Components (`useTranslations`); los Server Components los leen sin él (`getTranslations`).

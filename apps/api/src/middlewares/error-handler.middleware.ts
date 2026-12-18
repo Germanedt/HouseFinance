@@ -12,7 +12,11 @@ import {
 import type { ErrorHandler } from 'hono';
 
 /** Errores de sesión del catálogo (paso 3.4): siempre 401, no el 409 genérico de `DomainError`. */
-const AUTHENTICATION_ERRORS = [UnauthenticatedError, InvalidCredentialsError, InvalidRefreshTokenError];
+const AUTHENTICATION_ERRORS = [
+  UnauthenticatedError,
+  InvalidCredentialsError,
+  InvalidRefreshTokenError,
+];
 
 export const errorHandler: ErrorHandler = (error, c) => {
   if (error instanceof NotFoundError) {

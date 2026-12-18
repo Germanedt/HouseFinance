@@ -24,7 +24,9 @@ describe('createAuthMiddleware', () => {
 
   it('returns 401 UNAUTHENTICATED with an invalid token', async () => {
     const app = buildTestApp(new FakeAuthService());
-    const res = await app.request('/private', { headers: { Authorization: 'Bearer not-a-real-token' } });
+    const res = await app.request('/private', {
+      headers: { Authorization: 'Bearer not-a-real-token' },
+    });
     expect(res.status).toBe(401);
     expect(await res.json()).toEqual({ error: { code: 'UNAUTHENTICATED' } });
   });

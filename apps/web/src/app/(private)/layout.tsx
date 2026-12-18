@@ -60,7 +60,10 @@ export default function PrivateLayout({ children }: PrivateLayoutProps): React.J
     <div className="flex min-h-dvh flex-col bg-background pb-16">
       <main className="flex-1">{children}</main>
       <BottomNav />
-      <ThemeToggleButton switchToLightLabel={t('switchToLight')} switchToDarkLabel={t('switchToDark')} />
+      <ThemeToggleButton
+        switchToLightLabel={t('switchToLight')}
+        switchToDarkLabel={t('switchToDark')}
+      />
     </div>
   );
 }

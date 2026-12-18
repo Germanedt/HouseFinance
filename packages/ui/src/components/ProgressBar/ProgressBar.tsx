@@ -20,7 +20,10 @@ export function ProgressBar({ percent, label, className }: ProgressBarProps): Re
       aria-label={label}
       className={cn('h-2 w-full overflow-hidden rounded-full bg-muted', className)}
     >
-      <div className="h-full rounded-full bg-primary transition-[width]" style={{ width: `${String(clamped)}%` }} />
+      <div
+        className="h-full rounded-full bg-primary transition-[width]"
+        style={{ width: `${String(clamped)}%` }}
+      />
     </div>
   );
 }

@@ -1,5 +1,9 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { clearStoredRefreshToken, getStoredRefreshToken, setStoredRefreshToken } from './tokenStorage.js';
+import {
+  clearStoredRefreshToken,
+  getStoredRefreshToken,
+  setStoredRefreshToken,
+} from './tokenStorage.js';
 
 describe('tokenStorage', () => {
   afterEach(() => {

@@ -17,7 +17,13 @@ export function formatDate(isoDate: string): string {
   const month = match[2] ?? '';
   const day = match[3] ?? '';
 
-  if (!isValidCalendarDate(Number.parseInt(year, 10), Number.parseInt(month, 10), Number.parseInt(day, 10))) {
+  if (
+    !isValidCalendarDate(
+      Number.parseInt(year, 10),
+      Number.parseInt(month, 10),
+      Number.parseInt(day, 10),
+    )
+  ) {
     throw new Error(`Fecha ISO inválida: "${isoDate}"`);
   }
 

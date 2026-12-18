@@ -36,12 +36,10 @@ function toFieldErrorCode(issue: ZodIssueLike): FieldErrorCode {
 
 /** Convierte un `ZodError` en el `ValidationError` de dominio que espera el gestor de errores. */
 export function buildValidationError(error: z.ZodError): ValidationError {
-  const fields = error.issues.map(
-    (issue): FieldError => ({
-      path: issue.path.join('.'),
-      code: toFieldErrorCode(issue as ZodIssueLike),
-    }),
-  );
+  const fields = error.issues.map((issue): FieldError => ({
+    path: issue.path.join('.'),
+    code: toFieldErrorCode(issue as ZodIssueLike),
+  }));
   const [first, ...rest] = fields;
   if (first === undefined) {
     // Un ZodError siempre trae al menos una `issue`; esta rama es solo para el tipo.

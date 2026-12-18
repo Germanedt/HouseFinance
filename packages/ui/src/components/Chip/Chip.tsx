@@ -6,7 +6,12 @@ export type ChipProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 };
 
 /** Chip seleccionable: filtros de tipo (Actores, Obligaciones), chips de responsable, etc. */
-export function Chip({ selected = false, className, type = 'button', ...props }: ChipProps): React.JSX.Element {
+export function Chip({
+  selected = false,
+  className,
+  type = 'button',
+  ...props
+}: ChipProps): React.JSX.Element {
   return (
     <button
       type={type}

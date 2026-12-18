@@ -56,7 +56,9 @@ describe('errorHandler', () => {
     const app = buildTestApp();
     const res = await app.request('/not-found');
     expect(res.status).toBe(404);
-    expect(await res.json()).toEqual({ error: { code: 'NOT_FOUND', details: { resource: 'obligation' } } });
+    expect(await res.json()).toEqual({
+      error: { code: 'NOT_FOUND', details: { resource: 'obligation' } },
+    });
   });
 
   it('translates ValidationError to 422 with its fields', async () => {
@@ -64,7 +66,10 @@ describe('errorHandler', () => {
     const res = await app.request('/validation');
     expect(res.status).toBe(422);
     expect(await res.json()).toEqual({
-      error: { code: 'VALIDATION_ERROR', fields: [{ path: 'amountCents', code: 'MUST_BE_POSITIVE' }] },
+      error: {
+        code: 'VALIDATION_ERROR',
+        fields: [{ path: 'amountCents', code: 'MUST_BE_POSITIVE' }],
+      },
     });
   });
 
@@ -101,7 +106,9 @@ describe('errorHandler', () => {
       body: JSON.stringify({}),
     });
     expect(res.status).toBe(422);
-    const body = (await res.json()) as { error: { code: string; fields: { path: string; code: string }[] } };
+    const body = (await res.json()) as {
+      error: { code: string; fields: { path: string; code: string }[] };
+    };
     expect(body.error.code).toBe('VALIDATION_ERROR');
     expect(body.error.fields).toContainEqual({ path: 'name', code: 'REQUIRED' });
   });

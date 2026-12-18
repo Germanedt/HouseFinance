@@ -14,7 +14,13 @@ export type SheetProps = {
 };
 
 /** Hoja inferior (bottom sheet): confirmaciones, formularios cortos, el aviso "por confirmar". */
-export function Sheet({ open, onOpenChange, title, children, closeLabel }: SheetProps): React.JSX.Element {
+export function Sheet({
+  open,
+  onOpenChange,
+  title,
+  children,
+  closeLabel,
+}: SheetProps): React.JSX.Element {
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>

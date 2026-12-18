@@ -1,5 +1,11 @@
 // API pública de @hf/contracts. Esquemas Zod, códigos de error y cliente tipado.
-export { ERROR_CATALOG, FIELD_ERROR_CODES, type ErrorCode, type ErrorDetails, type FieldErrorCode } from './errors/error-codes.js';
+export {
+  ERROR_CATALOG,
+  FIELD_ERROR_CODES,
+  type ErrorCode,
+  type ErrorDetails,
+  type FieldErrorCode,
+} from './errors/error-codes.js';
 export {
   BillDirectionSchema,
   BillStatusSchema,

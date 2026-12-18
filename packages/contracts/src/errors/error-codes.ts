@@ -77,7 +77,6 @@ export const FIELD_ERROR_CODES = [
 export type FieldErrorCode = (typeof FIELD_ERROR_CODES)[number];
 
 /** Forma de `details` de un código de error, o `undefined` si el código no lleva datos. */
-export type ErrorDetails<TCode extends ErrorCode> =
-  (typeof ERROR_CATALOG)[TCode] extends z.ZodType
-    ? z.infer<(typeof ERROR_CATALOG)[TCode]>
-    : undefined;
+export type ErrorDetails<TCode extends ErrorCode> = (typeof ERROR_CATALOG)[TCode] extends z.ZodType
+  ? z.infer<(typeof ERROR_CATALOG)[TCode]>
+  : undefined;
