@@ -142,6 +142,7 @@ packages/
   config/           tsconfig, ESLint (incluidas las reglas de capas) y Prettier compartidos
 docs/
   supabase.md       Proyecto de Supabase, variables de entorno y migraciones
+  vercel.md         Proyectos de Vercel y despliegue a producción (F0-13)
 ```
 
 Las dependencias solo apuntan hacia dentro, hacia el dominio (tabla completa en la skill de estándares de código). Un paquete que importe lo que su capa no permite —por ejemplo, `apps/web` importando `@hf/db`— falla en `pnpm lint`.
@@ -155,6 +156,10 @@ El plan de implementación, el backlog y las reglas de negocio y de contratos qu
 - **Contratos de la API** (`contratos-api.md`): glosario funcional → código, endpoints, esquemas y catálogo de errores.
 - **Backlog del MVP** (`backlog-mvp.md`): el plan de implementación completo, fase a fase.
 
+## Despliegue
+
+`apps/api` y `apps/web` se despliegan como dos proyectos de Vercel independientes, con las funciones en Frankfurt y sin entornos de vista previa: solo `main` despliega. Es trabajo de infraestructura que se hace a mano en el panel de Vercel; el runbook completo —crear los proyectos, sus variables de entorno y el orden (migraciones antes que despliegue)— está en [`docs/vercel.md`](./docs/vercel.md).
+
 ## Seguridad
 
-Los secretos (claves de Supabase, `CRON_SECRET`…) **nunca** se suben al repositorio. Se guardan en los secretos de GitHub Actions y en las variables de entorno de Vercel. Cada app tendrá un `.env.example` sin valores reales.
+Los secretos (claves de Supabase, `CRON_SECRET`…) **nunca** se suben al repositorio. Se guardan en los secretos de GitHub Actions y en las variables de entorno de Vercel. Cada app tiene un `.env.example` sin valores reales.
