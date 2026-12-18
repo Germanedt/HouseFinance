@@ -79,13 +79,11 @@ describe('createApiClient', () => {
   });
 
   it('throws ApiError with the catalog code on an error response', async () => {
-    const fetchMock = vi
-      .fn()
-      .mockResolvedValue(
-        jsonResponse(409, {
-          error: { code: 'PRINCIPAL_EXCEEDS_BALANCE', details: { outstandingBalanceCents: 100 } },
-        }),
-      );
+    const fetchMock = vi.fn().mockResolvedValue(
+      jsonResponse(409, {
+        error: { code: 'PRINCIPAL_EXCEEDS_BALANCE', details: { outstandingBalanceCents: 100 } },
+      }),
+    );
     const client = createApiClient({
       baseUrl: 'https://api.example.com',
       getAccessToken: () => null,
