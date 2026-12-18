@@ -3,6 +3,7 @@ import { getLocale, getMessages } from 'next-intl/server';
 import { Manrope } from 'next/font/google';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import { QueryProvider } from '../providers/QueryProvider';
 import './globals.css';
 
 const manrope = Manrope({ subsets: ['latin'], variable: '--font-sans' });
@@ -26,7 +27,7 @@ export default async function RootLayout({ children }: RootLayoutProps): Promise
     <html lang={locale} suppressHydrationWarning>
       <body className={manrope.variable}>
         <NextIntlClientProvider locale={locale} messages={messages}>
-          {children}
+          <QueryProvider>{children}</QueryProvider>
         </NextIntlClientProvider>
       </body>
     </html>
