@@ -1,0 +1,40 @@
+# Workflow manual para aplicar las migraciones pendientes al Supabase real (docs/supabase.md, sección 7).
+# Se dispara a mano desde Actions → Run workflow. No se ejecuta en cada push ni en cada pull request:
+# conecta con la base de datos de producción, así que solo corre cuando alguien lo pide explícitamente.
+name: Aplicar migraciones
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  migrate:
+    name: migrate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    env:
+      TURBO_TELEMETRY_DISABLED: 1
+      MIGRATIONS_DATABASE_URL: ${{ secrets.MIGRATIONS_DATABASE_URL }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Instalar pnpm (versión de packageManager)
+        uses: pnpm/action-setup@v6
+
+      - name: Instalar Node (versión de .nvmrc) con caché de pnpm
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Instalar dependencias
+        run: pnpm install --frozen-lockfile
+
+      # Drizzle registra lo ya aplicado en drizzle.__drizzle_migrations, así que repetir esto no duplica nada.
+      - name: Aplicar migraciones pendientes
+        run: pnpm --filter @hf/db db:migrate
