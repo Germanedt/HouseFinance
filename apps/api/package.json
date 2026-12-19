@@ -11,13 +11,17 @@
     "test": "vitest run --coverage"
   },
   "dependencies": {
-    "@hf/contracts": "workspace:*",
     "@hf/application": "workspace:*",
+    "@hf/contracts": "workspace:*",
     "@hf/db": "workspace:*",
-    "@hf/domain": "workspace:*"
+    "@hf/domain": "workspace:*",
+    "@hono/zod-openapi": "catalog:",
+    "hono": "catalog:",
+    "zod": "catalog:"
   },
   "devDependencies": {
     "@hf/config": "workspace:*",
+    "@types/node": "catalog:",
     "@vitest/coverage-v8": "catalog:",
     "eslint": "catalog:",
     "typescript": "catalog:",

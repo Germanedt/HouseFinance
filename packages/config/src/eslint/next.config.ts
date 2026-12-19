@@ -14,6 +14,8 @@ const NEXT_SPECIAL_FILES = [
   'src/app/**/{opengraph-image,twitter-image,icon,apple-icon,sitemap,robots,manifest}.{ts,tsx}',
   'src/middleware.ts',
   'src/proxy.ts',
+  // `getRequestConfig` de next-intl exige `export default` (F0-16).
+  'src/i18n/request.ts',
 ];
 
 /** Configuración de ESLint de apps/web: la base del monorepo más eslint-config-next. */

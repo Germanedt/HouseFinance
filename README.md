@@ -71,8 +71,95 @@ packages/
 
 ## Puesta en marcha
 
-Se completará en la tarea F0-19, cuando exista el monorepo: requisitos, instalación, variables de entorno y comandos.
+### Requisitos
+
+- Node.js 22.12 o superior (fijado en [`.nvmrc`](./.nvmrc) y en `engines` de [`package.json`](./package.json); con [nvm](https://github.com/nvm-sh/nvm), `nvm use`).
+- pnpm 10 o superior (el repositorio fija `pnpm@10.28.0` en `packageManager`; con [Corepack](https://nodejs.org/api/corepack.html), `corepack enable` lo instala solo).
+- Un proyecto de Supabase (Postgres y Auth) para desarrollar contra él. Cómo crearlo, sus variables y cómo crear un usuario a mano (no hay registro público) están en [`docs/supabase.md`](./docs/supabase.md).
+
+### Instalación
+
+```sh
+git clone https://github.com/Germanedt/HouseFinance.git
+cd HouseFinance
+pnpm install
+```
+
+### Variables de entorno
+
+Cada app tiene su propio `.env.example`, sin valores reales. Cópialo a `.env` y rellénalo:
+
+```sh
+cp apps/api/.env.example apps/api/.env
+cp apps/web/.env.example apps/web/.env
+```
+
+- **`apps/api/.env`:** credenciales de Supabase, las dos cadenas de conexión a Postgres (`DATABASE_URL` para la API, `MIGRATIONS_DATABASE_URL` para las migraciones), `CRON_SECRET` y `WEB_ORIGIN`. Detalladas en `docs/supabase.md`.
+- **`apps/web/.env`:** solo `NEXT_PUBLIC_API_BASE_URL`, la URL de `apps/api` en local o en producción.
+
+Los secretos reales nunca se suben al repositorio: en producción viven en los secretos de GitHub Actions y en las variables de entorno de los proyectos de Vercel.
+
+### Comandos de Turborepo
+
+Desde la raíz, cada uno corre en todos los paquetes afectados (con caché de Turborepo):
+
+| Comando                             | Qué hace                                                         |
+| ----------------------------------- | ---------------------------------------------------------------- |
+| `pnpm build`                        | Compila todos los paquetes y apps, respetando el orden de capas. |
+| `pnpm typecheck`                    | `tsc --noEmit` en todo el monorepo.                              |
+| `pnpm lint`                         | ESLint en todo el monorepo (reglas de capas incluidas).          |
+| `pnpm test`                         | Vitest de cada paquete, con su informe de cobertura.             |
+| `pnpm format` / `pnpm format:check` | Formatea con Prettier, o solo comprueba que ya lo está.          |
+
+Para correr uno solo en un paquete: `pnpm --filter @hf/web test` (o `@hf/api`, `@hf/domain`…). Las pruebas de integración de `@hf/db` (contra un Postgres temporal, nunca Supabase) se lanzan con `pnpm turbo run test:integration` y necesitan `TEST_DATABASE_URL`; la CI las ejecuta así en cada pull request con un contenedor de servicio de GitHub Actions.
+
+### Arrancar en local
+
+```sh
+pnpm --filter @hf/web dev   # http://localhost:3000
+```
+
+`apps/api` todavía no tiene servidor de desarrollo propio: expone `app` (la instancia de Hono) para que F0-13 la sirva con el adaptador de Vercel. Hasta entonces se prueba con sus propias pruebas (`pnpm --filter @hf/api test`), que llaman a las rutas con `app.request(...)` sin levantar ningún puerto.
+
+### Mapa del monorepo
+
+```
+apps/
+  web/              Presentación (Next.js App Router); solo conoce @hf/contracts y @hf/ui
+    src/app/          Rutas: grupos (public) y (private), páginas y layouts
+    src/components/   Componentes compartidos entre features (p. ej. BottomNav)
+    src/utils/        Formato de dinero y fechas (F0-17)
+    src/session/      Tokens: acceso en memoria, refresco en localStorage (F0-18)
+    src/providers/    TanStack Query y su fábrica de claves de caché (F0-18)
+    src/i18n/, messages/  Configuración y catálogo de next-intl (F0-16)
+  api/              Entrada HTTP (Hono) y composición; nunca conoce @hf/ui
+packages/
+  domain/           Entidades, objetos de valor y reglas de negocio puras (sin librerías)
+  application/      Casos de uso y los puertos que implementa la infraestructura
+  db/               Esquema Drizzle, migraciones y repositorios (implementa los puertos)
+  contracts/        Esquemas Zod de la API, códigos de error y el cliente tipado que usa la web
+  ui/               Componentes de diseño (shadcn/ui) y tokens; sin lógica de negocio
+  config/           tsconfig, ESLint (incluidas las reglas de capas) y Prettier compartidos
+docs/
+  supabase.md       Proyecto de Supabase, variables de entorno y migraciones
+  vercel.md         Proyectos de Vercel y despliegue a producción (F0-13)
+```
+
+Las dependencias solo apuntan hacia dentro, hacia el dominio (tabla completa en la skill de estándares de código). Un paquete que importe lo que su capa no permite —por ejemplo, `apps/web` importando `@hf/db`— falla en `pnpm lint`.
+
+### Documentos del proyecto
+
+El plan de implementación, el backlog y las reglas de negocio y de contratos que guían este código viven en los documentos del proyecto, fuera del repositorio:
+
+- **Entendimiento del negocio** (`mvp-entendimiento-negocio.md`): reglas de negocio del MVP.
+- **Stack tecnológico** (`stack-tecnologico.md`): decisiones técnicas, capas y la política de ramas.
+- **Contratos de la API** (`contratos-api.md`): glosario funcional → código, endpoints, esquemas y catálogo de errores.
+- **Backlog del MVP** (`backlog-mvp.md`): el plan de implementación completo, fase a fase.
+
+## Despliegue
+
+`apps/api` y `apps/web` se despliegan como dos proyectos de Vercel independientes, con las funciones en Frankfurt y sin entornos de vista previa: solo `main` despliega. Es trabajo de infraestructura que se hace a mano en el panel de Vercel; el runbook completo —crear los proyectos, sus variables de entorno y el orden (migraciones antes que despliegue)— está en [`docs/vercel.md`](./docs/vercel.md).
 
 ## Seguridad
 
-Los secretos (claves de Supabase, `CRON_SECRET`…) **nunca** se suben al repositorio. Se guardan en los secretos de GitHub Actions y en las variables de entorno de Vercel. Cada app tendrá un `.env.example` sin valores reales.
+Los secretos (claves de Supabase, `CRON_SECRET`…) **nunca** se suben al repositorio. Se guardan en los secretos de GitHub Actions y en las variables de entorno de Vercel. Cada app tiene un `.env.example` sin valores reales.

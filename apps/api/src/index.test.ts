@@ -1,10 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import * as publicApi from './index.js';
+import { app } from './index.js';
 
-// Prueba de ejemplo (F0-03): comprueba que el punto de entrada del paquete carga.
-// Las pruebas reales llegan con el código de cada tarea del backlog.
-describe('@hf/api public API', () => {
-  it('loads the package entry point', () => {
-    expect(publicApi).toBeTypeOf('object');
+describe('API entry point', () => {
+  it('exports a working Hono app', async () => {
+    const res = await app.request('/v1/openapi.json');
+    expect(res.status).toBe(200);
   });
 });

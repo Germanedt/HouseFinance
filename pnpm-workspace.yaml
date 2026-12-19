@@ -2,25 +2,39 @@ packages:
   - apps/*
   - packages/*
 
-# Versiones compartidas por todo el monorepo (se usan con "catalog:" en cada package.json).
 catalog:
-  typescript: 6.0.3
-  '@types/node': 22.20.5
-  # ESLint 9: los plugins de eslint-config-next (react, import, jsx-a11y) aún no admiten ESLint 10.
-  eslint: 9.39.5
   '@eslint/js': 9.39.5
-  typescript-eslint: 8.72.2
+  '@hono/zod-openapi': 1.6.4
+  '@hookform/resolvers': 7.0.16
+  '@tailwindcss/postcss': 4.3.5
+  '@tanstack/react-query': 5.108.7
+  '@types/node': 22.20.5
+  '@types/react': 19.3.3
+  '@types/react-dom': 19.3.0
+  '@vitest/coverage-v8': 5.1.0
+  class-variance-authority: 0.7.1
+  clsx: 2.1.1
+  drizzle-kit: 0.31.11
+  drizzle-orm: 0.45.4
+  eslint: 9.39.5
   eslint-config-next: 16.4.6
   eslint-config-prettier: 10.1.8
-  prettier: 3.10.1
-  # Vitest 5 exige Node >=22.12 (engines de la raíz).
-  vitest: 5.1.0
-  '@vitest/coverage-v8': 5.1.0
-  vite: 8.3.8
-  # Capa de datos (@hf/db). drizzle 1.0 sigue en release candidate; postgres.js 3.x es la probada con drizzle 0.45.
-  drizzle-orm: 0.45.4
-  drizzle-kit: 0.31.11
-  postgres: 3.4.9
+  hono: 5.0.3
+  jsdom: 27.2.0
+  lucide-react: 1.91.0
   next: 16.4.6
+  next-intl: 4.17.3
+  postcss: 8.5.35
+  postgres: 3.4.9
+  prettier: 3.10.1
+  radix-ui: 1.8.4
   react: 19.3.1
   react-dom: 19.3.1
+  react-hook-form: 7.93.0
+  tailwind-merge: 3.7.3
+  tailwindcss: 4.3.5
+  typescript: 6.0.3
+  typescript-eslint: 8.72.2
+  vite: 8.3.8
+  vitest: 5.1.0
+  zod: 4.6.7

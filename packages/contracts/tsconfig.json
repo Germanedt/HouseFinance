@@ -2,7 +2,9 @@
   "extends": "@hf/config/tsconfig.base.json",
   "compilerOptions": {
     "rootDir": "src",
-    "outDir": "dist"
+    "outDir": "dist",
+    // El cliente usa la API Fetch estándar (fetch, Headers, Response), que se comparte entre Node y el navegador.
+    "lib": ["ES2023", "DOM"]
   },
   "include": ["src"]
 }

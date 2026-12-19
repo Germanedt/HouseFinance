@@ -1,0 +1,61 @@
+{
+  "common": {
+    "appName": "Finanzas del hogar",
+    "nav": {
+      "label": "Navegación principal",
+      "home": "Inicio",
+      "today": "Hoy",
+      "obligations": "Obligaciones",
+      "incomes": "Ingresos",
+      "actors": "Actores"
+    },
+    "theme": {
+      "switchToLight": "Cambiar a modo claro",
+      "switchToDark": "Cambiar a modo oscuro"
+    }
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "body": "No encontramos \"{page}\". Vuelve a Inicio para seguir."
+  },
+  "errors": {
+    "MALFORMED_REQUEST": "La petición no tiene un formato válido.",
+    "UNAUTHENTICATED": "Tu sesión no es válida. Vuelve a iniciar sesión.",
+    "NOT_FOUND": "No encontramos lo que buscabas.",
+    "VALIDATION_ERROR": "Hay datos que corregir en el formulario.",
+    "INTERNAL_ERROR": "Ha ocurrido un error inesperado. Inténtalo de nuevo.",
+    "INVALID_CREDENTIALS": "El correo o la contraseña no son correctos.",
+    "INVALID_REFRESH_TOKEN": "Tu sesión ha caducado. Vuelve a iniciar sesión.",
+    "ACTOR_NOT_FOUND": "El actor seleccionado ya no está disponible.",
+    "OBLIGATION_NOT_EDITABLE": "Esta obligación ya está cerrada o cancelada y no se puede editar.",
+    "OBLIGATION_NOT_DELETABLE": "Esta obligación ya no se puede eliminar.",
+    "OBLIGATION_NOT_CANCELLABLE": "Esta obligación ya está cerrada o cancelada.",
+    "OBLIGATION_HAS_UNSETTLED_BILLS": "Tiene {count} recibos pendientes o atrasados por un total de {totalCents, number} céntimos.",
+    "OBLIGATION_HAS_NO_BALANCE": "Esta obligación no tiene saldo.",
+    "BILL_ALREADY_SETTLED": "Este recibo ya está liquidado.",
+    "BILL_DIRECTION_MISMATCH": "Esta acción no corresponde a este recibo.",
+    "PRINCIPAL_EXCEEDS_AMOUNT": "El capital no puede ser mayor que el monto.",
+    "PRINCIPAL_EXCEEDS_BALANCE": "El capital no puede superar el saldo pendiente.",
+    "AMOUNT_EXCEEDS_BALANCE": "El monto no puede superar lo dispuesto.",
+    "BILL_NOT_SETTLED": "Este recibo todavía no está liquidado.",
+    "BALANCE_ADJUSTMENT_ONLY_FOR_CREDIT_CARD": "Solo las tarjetas admiten un ajuste de saldo.",
+    "EXTRA_PAYMENT_EXCEEDS_BALANCE": "El aporte no puede superar el saldo pendiente.",
+    "USED_CREDIT_EXCEEDS_LIMIT": "El dispuesto no puede superar el cupo de la tarjeta.",
+    "MOVEMENT_VOIDED": "Este movimiento ya está anulado.",
+    "UNKNOWN": "Ha ocurrido un error inesperado.",
+    "fields": {
+      "REQUIRED": "Este campo es obligatorio.",
+      "NOT_APPLICABLE": "Este campo no corresponde aquí.",
+      "INVALID_TYPE": "El valor no tiene el tipo correcto.",
+      "INVALID_VALUE": "El valor no es válido.",
+      "INVALID_FORMAT": "El formato no es válido.",
+      "INVALID_DATE": "La fecha no existe.",
+      "NOT_INTEGER": "El importe no puede tener decimales.",
+      "MUST_BE_POSITIVE": "El importe debe ser mayor que 0.",
+      "OUT_OF_RANGE": "El valor está fuera de rango.",
+      "TOO_SHORT": "El texto es demasiado corto.",
+      "TOO_LONG": "El texto es demasiado largo.",
+      "EMPTY_UPDATE": "Incluye al menos un campo para guardar cambios."
+    }
+  }
+}

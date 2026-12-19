@@ -1,0 +1,58 @@
+/**
+ * Tokens del diseño "Finanzas del hogar – Pantallas MVP (alcance final)" (F0-14).
+ * Tailwind v4 genera las utilidades (bg-primary, text-foreground…) a partir de estas
+ * variables `--color-*` definidas en `@theme`. `.dark` las sobrescribe para el modo oscuro.
+ * Tipografía: Manrope (se carga en la web con `next/font`, aquí solo se referencia).
+ */
+@theme {
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: oklch(99% 0.003 95);
+  --color-foreground: oklch(22% 0.02 255);
+
+  --color-card: oklch(100% 0 0);
+  --color-card-foreground: oklch(22% 0.02 255);
+
+  --color-muted: oklch(96% 0.006 95);
+  --color-muted-foreground: oklch(46% 0.015 255);
+
+  --color-border: oklch(90% 0.006 95);
+  --color-input: oklch(90% 0.006 95);
+  --color-ring: oklch(55% 0.14 155);
+
+  /* Verde de marca: acciones principales, saldos al día. */
+  --color-primary: oklch(52% 0.13 155);
+  --color-primary-foreground: oklch(99% 0.005 95);
+
+  /* Rojo de atraso: recibos vencidos, bloqueos. */
+  --color-danger: oklch(55% 0.2 25);
+  --color-danger-foreground: oklch(99% 0.005 95);
+
+  /* Ámbar de avisos: "por confirmar", el aviso del día 1. */
+  --color-warning: oklch(78% 0.15 80);
+  --color-warning-foreground: oklch(22% 0.03 80);
+}
+
+.dark {
+  --color-background: oklch(19% 0.012 255);
+  --color-foreground: oklch(96% 0.005 95);
+
+  --color-card: oklch(23% 0.013 255);
+  --color-card-foreground: oklch(96% 0.005 95);
+
+  --color-muted: oklch(27% 0.013 255);
+  --color-muted-foreground: oklch(72% 0.012 95);
+
+  --color-border: oklch(32% 0.013 255);
+  --color-input: oklch(32% 0.013 255);
+  --color-ring: oklch(68% 0.14 155);
+
+  --color-primary: oklch(68% 0.14 155);
+  --color-primary-foreground: oklch(16% 0.02 155);
+
+  --color-danger: oklch(68% 0.19 25);
+  --color-danger-foreground: oklch(16% 0.02 25);
+
+  --color-warning: oklch(80% 0.14 80);
+  --color-warning-foreground: oklch(20% 0.03 80);
+}
